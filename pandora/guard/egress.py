@@ -163,10 +163,15 @@ class EgressGuard:
             return True, reason
 
     def record_dns_resolution(self, domain: str, ips: list[str]) -> None:
-        """Record DNS resolution for domain-based allowlisting."""
+        """Record DNS resolution for domain-based allowlisting.
+
+        Deliberately does NOT add these into self._allowed_ips - that set is
+        for explicitly/manually allowed IPs. Keeping DNS-resolved IPs in
+        their own mapping is what lets check_connection() report *why* a
+        destination is allowed (explicit vs scope vs DNS-resolved), which
+        the calibration report and audit trail depend on.
+        """
         self._dns_resolutions[domain] = ips
-        for ip in ips:
-            self._allowed_ips.add(ip)
 
     def resolve_and_allow(self, domain: str) -> list[str]:
         """Resolve a domain and add its IPs to the allowlist."""
