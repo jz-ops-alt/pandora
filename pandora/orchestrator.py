@@ -5,6 +5,7 @@ from .agents.base import Agent
 from .agents.cloud import CloudAgent
 from .agents.downloader import DownloaderAgent
 from .agents.graph import GraphAgent
+from .agents.intent_agent import IntentAgent
 from .agents.recon import ReconAgent
 from .agents.reporting import ReportingAgent
 from .agents.web import WebAgent
@@ -50,6 +51,7 @@ class Orchestrator:
             DownloaderAgent(config, self.policy, self.state, self.workspace, self.skill_registry),
             ActiveDirectoryAgent(config, self.policy, self.state, self.workspace, self.skill_registry),
             CloudAgent(config, self.policy, self.state, self.workspace, self.skill_registry),
+            IntentAgent(config, self.policy, self.state, self.workspace, self.skill_registry),
             GraphAgent(config, self.policy, self.state, self.workspace, self.skill_registry),
             ReportingAgent(config, self.policy, self.state, self.workspace, self.skill_registry),
         ]
