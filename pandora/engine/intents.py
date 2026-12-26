@@ -110,7 +110,7 @@ class IntentStore:
     def create(self, intent: Intent) -> Intent:
         conn = self._conn()
         conn.execute("""
-            INSERT INTO intents VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+            INSERT INTO intents VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
         """, (
             intent.id, intent.task_id, intent.goal_id,
             intent.title, intent.description,
@@ -183,7 +183,10 @@ class IntentStore:
             if cursor.rowcount == 0:
                 return None  # lost the race
 
-            return self._row_to_intent(row)
+            updated_row = conn.execute(
+                "SELECT * FROM intents WHERE id = ?", (row["id"],)
+            ).fetchone()
+            return self._row_to_intent(updated_row)
 
     def settle(self, intent_id: str, state: IntentState, result: dict | None = None, error: str = "") -> bool:
         """Settle an intent to a terminal state."""
