@@ -7,6 +7,7 @@ scope:
     - "downloader"
     - "ad"
     - "cloud"
+    - "intent"
     - "graph"
     - "reporting"
   blocked_targets:
@@ -30,6 +31,7 @@ scope:
     - "skill_bloodhound_collect"
     - "skill_smb_enum"
     - "skill_ldap_enum"
+    - "run_intent_engine"
 
 runtime:
   workspace: "workspace"
@@ -55,3 +57,18 @@ approvals:
   prompt_timeout_seconds: null
 
 plugins: []
+
+# Goal-driven intent engine (IntentAgent). Leave "goal" empty/omitted to
+# skip the intent engine entirely - it logs a warning and returns.
+goal: ""
+
+engine:
+  task_budget: 0        # 0 = unlimited tokens/calls for the whole task
+  intent_budget: 0      # 0 = unlimited tokens/calls per intent
+  max_rounds: 10        # planning rounds before giving up
+
+# Host-level egress control (pandora/guard/egress.py). Not yet wired into
+# any agent automatically - construct an EgressGuard with this config
+# from a custom plugin/agent if you need enforcement today.
+egress:
+  mode: "monitor"       # off | monitor | enforce
